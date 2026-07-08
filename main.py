@@ -40,6 +40,7 @@ from config.settings import (
     CAMERA_INDEX,
     MODEL_PATH,
     DETECTION_SKIP_FRAMES,
+    CLASSES
 )
 
 HISTORY_MAXLEN = 5   # Últimas N señas confirmadas mostradas en el historial
@@ -57,10 +58,10 @@ def check_model() -> bool:
         print("\n[ERROR] Modelo no encontrado.")
         print(f"  Ruta esperada: {MODEL_PATH}")
         print("\n  Para entrenar el modelo, ejecuta en orden:")
-        print("    1. python scripts/collect_data.py --class hola --samples 200")
-        print("    2. (repite para: gracias, si, no, ayuda)")
-        print("    3. python scripts/extract_landmarks.py")
-        print("    4. python scripts/train_model.py\n")
+        print(f"    1. python scripts/collect_data.py --class <letra> --samples 200")
+        print(f"       (repite para cada letra: {', '.join(CLASSES)})")
+        print("    2. python scripts/extract_landmarks.py")
+        print("    3. python scripts/train_model.py\n")
         return False
     return True
 
