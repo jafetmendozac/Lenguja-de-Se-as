@@ -132,7 +132,7 @@ def main() -> None:
             # ── Renderizado completo ──────────────────────────────────────────
             display.render(frame, result, cam.fps, state, sign_history)
 
-            cv2.imshow("LSP — Reconocimiento en tiempo real", frame)
+            cv2.imshow("LSP_Reconocimiento en tiempo real", frame)
 
             # ── Teclado ───────────────────────────────────────────────────────
             key = cv2.waitKey(1) & 0xFF
