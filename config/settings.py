@@ -20,7 +20,10 @@ FRAME_HEIGHT  = 480
 TARGET_FPS    = 30
 
 # ── MediaPipe Hands ──────────────────────────────────────────────────────────
-MAX_NUM_HANDS            = 1     # Solo una mano para v1.0
+MAX_NUM_HANDS            = 2    # Detecta hasta 2 manos; el HandDetector
+                                # elige la de mayor bounding box (más cercana)
+                                # como mano principal, para no depender del
+                                # orden interno (no determinístico) de MediaPipe.
 MIN_DETECTION_CONFIDENCE = 0.7   # Umbral para detectar una mano nueva
 MIN_TRACKING_CONFIDENCE  = 0.5   # Umbral para continuar siguiendo la mano
 
