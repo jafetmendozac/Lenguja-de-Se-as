@@ -63,7 +63,8 @@ class CameraCapture:
         if not self._cap.isOpened():
             raise RuntimeError(
                 f"No se pudo abrir la webcam (índice {self._index}). "
-                "Verifica permisos en Ajustes del Sistema > Privacidad > Cámara."
+                "Verifica permisos de cámara y que exista un dispositivo de video disponible "
+                "(por ejemplo /dev/video0 en Linux)."
             )
 
         self._running = True

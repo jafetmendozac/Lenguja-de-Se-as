@@ -45,15 +45,14 @@ CONFIDENCE_SMOOTH_WINDOW = 5      # Ventana del promedio deslizante de confianza
 
 # ── Señas LSP (Lengua de Señas Peruana) ─────────────────────────────────────
 # Orden alfabético para que coincida con el encoding del clasificador
-CLASSES = ["ayuda", "gracias", "hola", "no", "si"]
+CLASSES = [
+    "a", "b", "c", "d", "e", "f", "g", "h", "i", "k", "l", "m",
+    "n", "o", "p", "q", "r", "t", "u", "v", "w", "x", "y",
+] 
+#evaluamos si la letra "o" es viable
+#evaluamos si la letra "w" es viable
 
-CLASSES_DISPLAY = {
-    "ayuda":   "Ayuda",
-    "gracias": "Gracias",
-    "hola":    "Hola",
-    "no":      "No",
-    "si":      "Sí",
-}
+CLASSES_DISPLAY = {letra: letra.upper() for letra in CLASSES}
 
 # ── Text-to-Speech ───────────────────────────────────────────────────────────
 TTS_ENABLED         = True

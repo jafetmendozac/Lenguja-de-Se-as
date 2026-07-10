@@ -256,6 +256,9 @@ pip install -r requirements.txt
 # Capturar dataset LSP (repetir para cada seña)
 python scripts/collect_data.py --class hola --samples 200
 
+# lee esas fotos, saca los landmarks con MediaPipe, y genera el archivo data/processed/landmarks.csv
+python scripts/extract_landmarks.py --show-stats
+
 # Entrenar modelo con dataset LSP
 python scripts/train_model.py
 

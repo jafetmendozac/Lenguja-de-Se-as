@@ -5,11 +5,8 @@ Abre la webcam y guarda automáticamente frames cuando se detecta una mano.
 Solo guarda frames con mano visible para garantizar calidad del dataset.
 
 Uso:
-    python scripts/collect_data.py --class hola --samples 200
-    python scripts/collect_data.py --class gracias --samples 200
-    python scripts/collect_data.py --class si --samples 200
-    python scripts/collect_data.py --class no --samples 200
-    python scripts/collect_data.py --class ayuda --samples 200
+    python scripts/collect_data.py --class a --samples 200
+    python scripts/collect_data.py --class b --samples 200 --camera 1
 
 Controles durante la captura:
     ESPACIO  — iniciar/pausar captura automática
@@ -27,7 +24,13 @@ sys.path.insert(0, ".")
 from src.capture.camera import CameraCapture
 from src.detection.hand_detector import HandDetector
 from src.ui.display import Display
-from config.settings import CLASSES, DATA_DIR, CAPTURE_DELAY_MS, SAMPLES_PER_CLASS
+from config.settings import (
+    CAMERA_INDEX,
+    CLASSES,
+    DATA_DIR,
+    CAPTURE_DELAY_MS,
+    SAMPLES_PER_CLASS,
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -40,6 +43,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--samples", type=int, default=SAMPLES_PER_CLASS,
         help=f"Número de imágenes a capturar (default: {SAMPLES_PER_CLASS})",
+    )
+    parser.add_argument(
+        "--camera", type=int, default=CAMERA_INDEX,
+        help=f"Índice de cámara OpenCV (default: {CAMERA_INDEX})",
     )
     return parser.parse_args()
 
@@ -107,6 +114,7 @@ def main() -> None:
 
     print(f"\n[ETAPA 4] Captura de dataset — Seña: '{sign_class}'")
     print(f"Objetivo: {total} imágenes  |  Directorio: {save_dir}")
+    print(f"Cámara: índice {args.camera}")
     print("Controles: ESPACIO = iniciar/pausar  |  Q = salir\n")
 
     display    = Display()
@@ -115,11 +123,12 @@ def main() -> None:
     delay_s    = CAPTURE_DELAY_MS / 1000.0
     cam_start  = int(time.monotonic() * 1000)
 
-    with CameraCapture() as cam, HandDetector(mode="video") as detector:
+    with CameraCapture(index=args.camera) as cam, HandDetector(mode="video") as detector:
         while count < total:
             frame = cam.read()
             if frame is None:
                 continue
+            raw_frame = frame.copy()
 
             ts_ms   = int(time.monotonic() * 1000) - cam_start
             result  = detector.detect(frame, ts_ms)
@@ -132,7 +141,7 @@ def main() -> None:
             now = time.monotonic()
             if capturing and visible and (now - last_saved) >= delay_s:
                 img_path = save_dir / f"{sign_class}_{count:04d}.jpg"
-                cv2.imwrite(str(img_path), frame)
+                cv2.imwrite(str(img_path), raw_frame)
                 count    += 1
                 last_saved = now
 
