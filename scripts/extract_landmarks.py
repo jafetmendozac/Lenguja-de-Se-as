@@ -24,6 +24,7 @@ sys.path.insert(0, ".")
 
 from src.detection.hand_detector import HandDetector
 from src.features.extractor import FeatureExtractor
+from src.preprocessing.illumination import normalize_illumination
 from config.settings import CLASSES, DATA_DIR, PROCESSED
 
 
@@ -61,6 +62,7 @@ def extract_all(detector: HandDetector, extractor: FeatureExtractor) -> pd.DataF
                 skipped += 1
                 continue
 
+            frame     = normalize_illumination(frame)
             result    = detector.detect(frame)
             landmarks = detector.get_landmarks_array(result)
             features  = extractor.extract(landmarks)

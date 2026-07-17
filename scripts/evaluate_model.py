@@ -52,24 +52,41 @@ def load_test_set() -> tuple[np.ndarray, np.ndarray]:
 
 
 def plot_confusion_matrix(y_true, y_pred, classes: list[str]) -> None:
-    """Genera y guarda la matriz de confusión normalizada."""
+    """
+    Genera y guarda la matriz de confusión normalizada.
+
+    El tamaño de la figura y de la fuente de las anotaciones se escalan según
+    el número de clases, para que con muchas clases (como las 23 letras del
+    alfabeto) los números no se solapen entre sí.
+    """
     cm      = confusion_matrix(y_true, y_pred, labels=classes, normalize="true")
     labels  = [CLASSES_DISPLAY.get(c, c) for c in classes]
+    n       = len(classes)
 
-    fig, ax = plt.subplots(figsize=(7, 6))
+    # Escala la figura y la fuente según cuántas clases hay
+    cell_size  = 0.6                       # pulgadas por celda
+    fig_size   = max(8, n * cell_size)
+    annot_size = max(6, min(11, 220 // n))  # fuente más chica si hay más clases
+
+    fig, ax = plt.subplots(figsize=(fig_size, fig_size * 0.9))
     sns.heatmap(
         cm, annot=True, fmt=".2f", cmap="Blues",
         xticklabels=labels, yticklabels=labels,
-        linewidths=0.5, ax=ax,
+        linewidths=0.5, linecolor="lightgray", ax=ax,
         vmin=0, vmax=1,
+        annot_kws={"size": annot_size},
+        cbar_kws={"shrink": 0.8},
+        square=True,
     )
-    ax.set_xlabel("Predicción", fontsize=12)
-    ax.set_ylabel("Real", fontsize=12)
-    ax.set_title("Matriz de confusión — LSP (normalizada)", fontsize=13, pad=12)
+    ax.set_xlabel("Predicción", fontsize=13)
+    ax.set_ylabel("Real", fontsize=13)
+    ax.set_title("Matriz de confusión — LSP (normalizada)", fontsize=15, pad=14)
+    plt.setp(ax.get_xticklabels(), rotation=0, fontsize=annot_size + 2)
+    plt.setp(ax.get_yticklabels(), rotation=0, fontsize=annot_size + 2)
     plt.tight_layout()
 
     out = REPORTS_DIR / "confusion_matrix.png"
-    fig.savefig(out, dpi=150)
+    fig.savefig(out, dpi=200)
     plt.close(fig)
     print(f"  [OK] Matriz de confusión → {out}")
 
