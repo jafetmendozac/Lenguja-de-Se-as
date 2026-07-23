@@ -26,12 +26,21 @@ sys.path.insert(0, ".")
 
 from src.recognition.model import SignClassifier
 from src.features.extractor import FeatureExtractor
+from src.features.augmentation import augment_dataset
 from config.settings import PROCESSED, MODEL_PATH, CLASSES
 
+# def parse_args() -> argparse.Namespace:
+#     p = argparse.ArgumentParser(description="Entrenamiento del modelo LSP")
+#     p.add_argument("--no-cv", action="store_true", help="Omitir validación cruzada")
+#     return p.parse_args()
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Entrenamiento del modelo LSP")
     p.add_argument("--no-cv", action="store_true", help="Omitir validación cruzada")
+    p.add_argument(
+        "--augment", type=int, default=0,
+        help="Número de copias sintéticas a generar por muestra de TRAIN (0 = desactivado)",
+    )
     return p.parse_args()
 
 
@@ -120,6 +129,13 @@ def main() -> None:
     )
     print(f"\n  Train: {len(X_train)} muestras | Test: {len(X_test)} muestras")
 
+    # ── 2.5. Data augmentation (SOLO sobre train, después del split) ────────
+    if args.augment > 0:
+        n_before = len(X_train)
+        X_train, y_train = augment_dataset(X_train, y_train, n_variants=args.augment)
+        print(f"  Augmentation: {n_before} → {len(X_train)} muestras de train "
+              f"(+{args.augment} copias sintéticas por muestra)")
+    
     # ── 3. Validación cruzada (opcional) ────────────────────────────────────
     if not args.no_cv:
         cross_validate_model(X_train, y_train)
