@@ -36,7 +36,7 @@ from src.detection.hand_detector import HandDetector
 from src.recognition.predictor import SignPredictor
 from src.tts.speaker import Speaker
 from src.ui.display import Display
-from src.preprocessing.illumination import normalize_illumination
+# from src.preprocessing.illumination import normalize_illumination  //Aumenta el ruido
 from config.settings import (
     CAMERA_INDEX,
     MODEL_PATH,
@@ -119,8 +119,9 @@ def main() -> None:
                 # se mantiene sin modificar para que el video mostrado en
                 # pantalla se vea natural (CLAHE puede alterar un poco el
                 # aspecto de la imagen).
-                detect_frame = normalize_illumination(frame)
-                last_result  = detector.detect(detect_frame, ts_ms)
+                # detect_frame = normalize_illumination(frame)
+                # last_result  = detector.detect(detect_frame, ts_ms)
+                last_result  = detector.detect(frame, ts_ms)
             result = last_result
 
             # ── Predicción ────────────────────────────────────────────────────

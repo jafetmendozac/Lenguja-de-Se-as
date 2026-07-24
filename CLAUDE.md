@@ -262,7 +262,7 @@ python scripts/extract_landmarks.py --show-stats
 # Entrenar modelo con dataset LSP -- Sin augmentation (comportamiento actual, sin cambios)
 python scripts/train_model.py
 
-# Con augmentation: 3 copias sintéticas por cada muestra de train
+# Con augmentation: 3 copias sintéticas por cada muestra de train ---> No usar porque aumenta los errores
 python scripts/train_model.py --augment 3
 
 # Evaluar modelo (métricas + matriz de confusión)
